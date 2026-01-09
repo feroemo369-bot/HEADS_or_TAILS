@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>Yazı Tura Oyunu</title>
+  <title>Coin Flip Game</title>
 
   <style>
     html, body {
@@ -26,7 +26,11 @@
 
     h1 {
       font-size: 2.4em;
-      margin-bottom: 10px;
+      margin-bottom: 5px;
+    }
+
+    p {
+      opacity: 0.8;
     }
 
     .coin {
@@ -37,20 +41,19 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 28px;
+      font-size: 26px;
       color: #333;
-      margin: 20px;
-      transition: transform 0.8s;
+      margin: 25px;
+      transition: transform 0.9s;
     }
 
     .flip {
-      transform: rotateY(720deg);
+      transform: rotateY(1080deg);
     }
 
     .buttons {
       display: flex;
       gap: 20px;
-      margin-top: 10px;
     }
 
     button {
@@ -66,9 +69,10 @@
       transform: scale(0.95);
     }
 
-    #sonuc {
+    #result {
       margin-top: 20px;
-      font-size: 20px;
+      font-size: 22px;
+      min-height: 30px;
     }
 
     #streak {
@@ -82,17 +86,18 @@
 <body>
 
 <div class="container">
-  <h1>🪙 Yazı – Tura</h1>
+  <h1>🪙 Coin Flip</h1>
+  <p>Guess correctly to build a streak</p>
 
   <div id="coin" class="coin">?</div>
 
   <div class="buttons">
-    <button onclick="oyna('yazı')">Yazı</button>
-    <button onclick="oyna('tura')">Tura</button>
+    <button onclick="play('heads')">Heads</button>
+    <button onclick="play('tails')">Tails</button>
   </div>
 
-  <div id="sonuc"></div>
-  <div id="streak">Seri: 0</div>
+  <div id="result"></div>
+  <div id="streak">Streak: 0</div>
 </div>
 
 <audio id="flipSound">
@@ -102,7 +107,37 @@
 <script>
   let streak = 0;
 
-  function oyna(tahmin) {
+  function play(guess) {
     const coin = document.getElementById("coin");
-    const sonuc = document.getElementById("sonuc");
-    const s
+    const result = document.getElementById("result");
+    const streakDiv = document.getElementById("streak");
+    const sound = document.getElementById("flipSound");
+
+    coin.classList.remove("flip");
+    void coin.offsetWidth;
+    coin.classList.add("flip");
+
+    sound.currentTime = 0;
+    sound.play();
+
+    result.innerHTML = "Flipping the coin...";
+
+    setTimeout(() => {
+      const outcome = Math.random() < 0.5 ? "heads" : "tails";
+      coin.innerText = outcome.toUpperCase();
+
+      if (guess === outcome) {
+        streak++;
+        result.innerHTML = "✅ Correct! +1";
+      } else {
+        result.innerHTML = `❌ Wrong! It was <b>${outcome}</b>. Streak reset.`;
+        streak = 0;
+      }
+
+      streakDiv.innerText = "Streak: " + streak;
+    }, 900);
+  }
+</script>
+
+</body>
+</html>
