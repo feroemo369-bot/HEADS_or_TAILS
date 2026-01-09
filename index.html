@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Yazı Tura Oyunu</title>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    .container {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.4em;
+      margin-bottom: 10px;
+    }
+
+    .coin {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle, gold, #b8860b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: #333;
+      margin: 20px;
+      transition: transform 0.8s;
+    }
+
+    .flip {
+      transform: rotateY(720deg);
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 14px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      background: #ffcc00;
+      cursor: pointer;
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    #sonuc {
+      margin-top: 20px;
+      font-size: 20px;
+    }
+
+    #streak {
+      margin-top: 10px;
+      font-weight: bold;
+      font-size: 18px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🪙 Yazı – Tura</h1>
+
+  <div id="coin" class="coin">?</div>
+
+  <div class="buttons">
+    <button onclick="oyna('yazı')">Yazı</button>
+    <button onclick="oyna('tura')">Tura</button>
+  </div>
+
+  <div id="sonuc"></div>
+  <div id="streak">Seri: 0</div>
+</div>
+
+<audio id="flipSound">
+  <source src="https://www.soundjay.com/misc/sounds/coin-drop-4.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  let streak = 0;
+
+  function oyna(tahmin) {
+    const coin = document.getElementById("coin");
+    const sonuc = document.getElementById("sonuc");
+    const s
